@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+keys/*
+!keys/.gitkeep
+generated/
+crash.log
+*.tfplan
+__pycache__/
+*.pyc

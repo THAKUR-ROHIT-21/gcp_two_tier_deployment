@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP User Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-shape shape-one"></div>
+  <div class="background-shape shape-two"></div>
+
+  <main class="page-shell">
+    <section class="hero-panel">
+      <span class="badge">Google Cloud Two-Tier Application</span>
+      <h1>Secure User File Portal</h1>
+      <p>
+        Login through the public frontend VM. User profile and file details
+        are fetched securely from the private backend VM and MongoDB.
+      </p>
+
+      <div class="architecture">
+        <div class="arch-card">
+          <strong>Frontend VM</strong>
+          <span>Public subnet: 10.0.1.0/24</span>
+        </div>
+        <div class="connector">→</div>
+        <div class="arch-card">
+          <strong>Backend VM</strong>
+          <span>Private subnet: 10.0.2.0/24</span>
+        </div>
+        <div class="connector">→</div>
+        <div class="arch-card">
+          <strong>MongoDB</strong>
+          <span>Private database</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-panel">
+      <div id="loginView" class="card">
+        <div class="logo">GCP</div>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to view your stored file details.</p>
+
+        
+        <div style="display:flex;gap:10px;margin-bottom:20px;">
+          <button type="button" id="showLogin">Sign In</button>
+          <button type="button" id="showSignup">Sign Up</button>
+        </div>
+
+        <form id="signupForm" class="hidden">
+          <label for="signupName">Full name</label>
+          <input id="signupName" type="text" required />
+
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" required />
+
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" required />
+
+          <button type="submit">Create account</button>
+          <p id="signupMessage" class="message"></p>
+        </form>
+
+<form id="loginForm">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" value="rohit@example.com" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" value="Password@123" required />
+
+          <button type="submit">Sign in securely</button>
+          <p id="loginMessage" class="message"></p>
+        </form>
+
+        <div class="demo-box">
+          <strong>Demo login</strong>
+          <span>rohit@example.com / Password@123</span>
+        </div>
+      </div>
+
+      <div id="dashboardView" class="card hidden">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">USER DASHBOARD</span>
+            <h2 id="welcomeText">Welcome</h2>
+          </div>
+          <button id="logoutButton" class="secondary-button">Logout</button>
+        </div>
+
+        <div class="profile-grid">
+          <div class="info-card">
+            <span>Name</span>
+            <strong id="userName">-</strong>
+          </div>
+          <div class="info-card">
+            <span>Email</span>
+            <strong id="userEmail">-</strong>
+          </div>
+          <div class="info-card">
+            <span>Role</span>
+            <strong id="userRole">-</strong>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">GOOGLE CLOUD PLATFORM</span>
+            <h3>GCP Services</h3>
+          </div>
+          <input id="serviceSearch" class="service-search" type="search" placeholder="Search GCP service..." />
+        </div>
+
+        <div id="servicesContainer" class="services-grid"></div>
+
+        <div class="section-heading files-heading">
+          <div>
+            <span class="eyebrow">MONGODB RECORDS</span>
+            <h3>Your file details</h3>
+          </div>
+          <button id="refreshButton" class="secondary-button">Refresh</button>
+        </div>
+
+        <div id="filesContainer" class="files-container"></div>
+        <p id="dashboardMessage" class="message"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+project_id   = "project-03803aec-3f89-45cb-896"
+region       = "asia-south1"
+zone         = "asia-south1-a"
+ssh_username = "rohit"
+
+# Recommended: replace this with your own public IP/32 before production use.
+admin_cidr = "0.0.0.0/0"
