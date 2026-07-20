@@ -1,4 +1,4 @@
-project_id   = "project-03803aec-3f89-45cb-896"
+project_id   = "project_id"
 region       = "asia-south1"
 zone         = "asia-south1-a"
 ssh_username = "rohit"

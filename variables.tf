@@ -1,7 +1,7 @@
 variable "project_id" {
   description = "Existing GCP project ID"
   type        = string
-  default     = "project-03803aec-3f89-45cb-896"
+  default     = "project_id"
 
   validation {
     condition     = can(regex("^[a-z][a-z0-9-]{4,28}[a-z0-9]$", var.project_id))
